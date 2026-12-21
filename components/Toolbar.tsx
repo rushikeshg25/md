@@ -7,6 +7,7 @@ import { TEMPLATES } from '@/lib/templates';
 import { THEMES, THEME_LABELS, type Theme } from '@/lib/preferences';
 
 interface ToolbarProps {
+    ready: boolean;
     filename: string;
     status: string;
     onInsert: (template: string) => void;
@@ -26,7 +27,7 @@ interface ToolbarProps {
     onThemeChange: (theme: Theme) => void;
 }
 
-export function Toolbar({ filename, status, onInsert, onSave, onOpen, onDownload, onExportHtml, onPrint, layout, onLayoutChange, onReadingMode, isNarrow, onSearch, toggleZenMode, openCommandPalette, theme, onThemeChange }: ToolbarProps) {
+export function Toolbar({ ready, filename, status, onInsert, onSave, onOpen, onDownload, onExportHtml, onPrint, layout, onLayoutChange, onReadingMode, isNarrow, onSearch, toggleZenMode, openCommandPalette, theme, onThemeChange }: ToolbarProps) {
     const actions = [
         { label: 'Open file', text: 'Open', icon: FolderOpen, action: onOpen },
         { label: 'Save file', text: 'Save', icon: Save, action: onSave },
@@ -101,7 +102,7 @@ export function Toolbar({ filename, status, onInsert, onSave, onOpen, onDownload
                             </select>
                         </div>
                         <div className="toolbar-control">
-                            <select aria-label="Theme" value={theme} onChange={event => onThemeChange(event.target.value as Theme)}>
+                            <select aria-label="Theme" disabled={!ready} value={theme} onChange={event => onThemeChange(event.target.value as Theme)}>
                                 {THEMES.map(name => <option key={name} value={name}>{THEME_LABELS[name]}</option>)}
                             </select>
                         </div>

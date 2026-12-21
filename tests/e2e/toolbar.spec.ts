@@ -63,6 +63,7 @@ test('every theme persists and reaches toolbar, search, preview and command menu
     const themePicker = page.getByRole('combobox', { name: 'Theme', exact: true });
     for (const theme of THEMES.filter(name => name !== 'system')) {
         await themePicker.selectOption(theme);
+        await expect(themePicker).toHaveValue(theme);
         await expect(page.locator('main')).toHaveAttribute('data-theme', theme);
         expect(await page.locator('main').evaluate(element => element.classList.contains('dark'))).toBe(isDarkTheme(theme));
         await page.getByRole('button', { name: 'Find and replace', exact: true }).click();
